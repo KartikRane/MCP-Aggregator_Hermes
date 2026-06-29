@@ -1,14 +1,14 @@
 # MCP Research Pipeline
 
-This is a personal learning project for exploring
+This is my personal learning project for exploring
 [Hermes Agent](https://github.com/NousResearch/hermes-agent) and MCP tree
 architecture. The goal is not to provide a production-grade academic paper
-review system, but to understand how a larger agent runtime can call a custom
+review system (maybe I find something insteresting out of it in future), but to understand how a larger agent runtime can call a custom
 MCP service, how work can be split across stage-specific MCP servers, and how an
 aggregator can enforce which tools are visible at each step.
 
 This project is a stage-gated MCP tree for academic paper processing. A central
-aggregator is the only entry point. It loads one MCP server over stdio for the
+aggregator is the only entry point (as per now! my plans may change). It loads one MCP server over stdio for the
 current workflow phase, verifies that the server exposes exactly the tools listed
 in `config/phase_manifest.json`, runs that phase, then closes the stdio session
 before moving to the next phase.
