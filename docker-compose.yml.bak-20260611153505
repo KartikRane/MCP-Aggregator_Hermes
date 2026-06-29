@@ -1,0 +1,10 @@
+services:
+  research-pipeline:
+    build: .
+    image: mcp-research-pipeline:latest
+    volumes:
+      - ./output:/app/output
+    command:
+      - "--paper"
+      - "https://arxiv.org/abs/1706.03762"
+      - "--verify-gate"

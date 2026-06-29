@@ -1,0 +1,66 @@
+{
+  "pipeline_name": "mcp-research-pipeline",
+  "description": "Stage-gated MCP tree for academic paper extraction and reporting.",
+  "stages": [
+    {
+      "id": "stage_1_ingestion",
+      "name": "Ingestion Server",
+      "server": {
+        "command": "{python}",
+        "args": ["servers/ingestion_server.py"]
+      },
+      "tools": ["fetch_paper", "extract_raw_text", "detect_sections"]
+    },
+    {
+      "id": "stage_2_context",
+      "name": "Introduction & Context Server",
+      "server": {
+        "command": "{python}",
+        "args": ["servers/context_server.py"]
+      },
+      "tools": [
+        "extract_abstract",
+        "extract_introduction",
+        "summarize_context",
+        "extract_research_questions"
+      ]
+    },
+    {
+      "id": "stage_3_methodology",
+      "name": "Methodology & Hardware Server",
+      "server": {
+        "command": "{python}",
+        "args": ["servers/methodology_server.py"]
+      },
+      "tools": [
+        "extract_methodology",
+        "identify_hardware",
+        "identify_frameworks",
+        "extract_datasets"
+      ]
+    },
+    {
+      "id": "stage_4_results",
+      "name": "Results & Conclusion Server",
+      "server": {
+        "command": "{python}",
+        "args": ["servers/results_server.py"]
+      },
+      "tools": [
+        "extract_results",
+        "extract_conclusion",
+        "summarize_conclusion",
+        "extract_key_metrics"
+      ]
+    },
+    {
+      "id": "stage_5_report",
+      "name": "Aggregation & Report Server",
+      "server": {
+        "command": "{python}",
+        "args": ["servers/report_server.py"]
+      },
+      "tools": ["compile_report", "export_markdown", "save_to_file"]
+    }
+  ]
+}

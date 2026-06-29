@@ -1,0 +1,17 @@
+﻿services:
+  research-mcp:
+    build: .
+    image: mcp-research-pipeline:latest
+    container_name: research-mcp
+    restart: unless-stopped
+    volumes:
+      - ./output:/app/output
+    entrypoint: ["python", "pipeline_server.py"]
+    ports:
+      - "127.0.0.1:8000:8000"
+    networks:
+      - hermes-mcp
+
+networks:
+  hermes-mcp:
+    external: true
